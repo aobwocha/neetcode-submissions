@@ -1,0 +1,11 @@
+class Solution:
+    def maxProduct(self, nums: List[int]) -> int:
+        n = len(nums)
+        dp = [1] * (n + 1)
+        curMin = 1
+
+        for i in range(len(nums) - 1, -1, -1):
+            dp[i] = max(nums[i], nums[i] * dp[i + 1], nums[i] * curMin)
+            curMin = min(nums[i], nums[i] * dp[i + 1], nums[i] * curMin)
+        
+        return max(dp[:-1])
