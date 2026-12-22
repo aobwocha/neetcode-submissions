@@ -1,0 +1,36 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:
+        dummy = groupPrev = ListNode(next=head)
+
+        while True:
+            kth = self.getKth(groupPrev, k)
+            if not kth:
+                break
+            groupNext = kth.next
+
+            prev, cur = kth.next, groupPrev.next
+            while cur != groupNext:
+                temp = cur.next
+                cur.next = prev
+                prev = cur
+                cur = temp
+            
+            temp = groupPrev.next
+            groupPrev.next = kth
+            groupPrev = temp
+        
+        return dummy.next
+    
+    def getKth(self, node, k):
+        while k > 0 and node:
+            node = node.next
+            k -= 1
+        
+        return node
+            
